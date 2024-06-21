@@ -5,4 +5,4 @@ If you have any questions or need assistance, please don't hesitate to reach out
 
 Adding a language to the UI (pending)
 
-Adding compatibility to a local back-end (pending)
+Adding compatibility to a local backend (pending)
