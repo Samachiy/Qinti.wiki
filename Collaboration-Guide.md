@@ -153,7 +153,7 @@ To use or test the new backend, there are two options:
 | Linux | ~/.local/share/godot/app_userdata/Qinti/saves/ |
 
 A recommendation for testing the backend is to run the server externally. Qinti, before trying to run the server, will try to connect to it using the URLs provided on the template. 
-It is preferable this way because the call to shutdown/close the backend is not called when stopping execution of the program via the Godot IDE, which means the only way to close the backend will probably be to terminate it via the task manager
+It is preferable this way because the call to shutdown/close the backend is not called when stopping execution of the program via the Godot IDE, which means the only way to close the backend in that case will probably be to terminate it via the task manager
 
 ***
 
