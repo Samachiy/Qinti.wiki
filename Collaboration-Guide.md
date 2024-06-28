@@ -23,22 +23,28 @@ If you have any questions or need assistance, please don't hesitate to contact t
 ***
 
 
-## Adding compatibility to a local backend (still pending to add more details)
+## Adding compatibility to a local backend
 
-### Connecting to the API
+### 1. Connecting to the API of the new backend
 
-To prepare the connection to a new local server API, there are a set of templates that already handle the communication with the rest of the program and error handling. Because of this it is just necessary to add the API endpoints and the endpoint payload. The steps are as follows:
+To prepare the connection to a new local server API, there are a set of templates that already take care of the communication with the rest of the program and error handling. Because of this, it is just necessary to add the API endpoints and the endpoint payload. 
 
-1. Go to server/templates/ and duplicate all the needed files
+The language is GDScript, which is very similar to Python, so if you are already familiar on how to write in either GDScript or python, you are good to go.
 
-2. Replace the "api_template" part of the name with the name of the new backend and move them to server/available_apis/
+If you encounter a problem with the steps or have recommendations to improve them, please feel free to contact the developer or edit the file and open a pull request! 
 
-3. On server/available_apis/{new_backend}_main.gd that you just created, add after "extends DiffusionAPI" as second line:
+The steps are as follows:
+
+1. In the main project directory, go to server/templates/ and duplicate all the files that start with "api_template"
+
+2. Replace the "api_template" part of the name of the files with the name of the new backend and move them to server/available_apis/
+
+3. On the file server/available_apis/{new_backend}_main.gd that you just created, add as second code line in the file:
 ```
 class_name {new_backend}_API # This will create a new class inherited from DiffusionAPI
 ```
 
-4. Override all the functions in the templates copies with the requested information. The templates contain all the needed functions along extensive comments indicating what to fill each function with.
+4. Override all the functions in the templates copies with the information indicated in the comments of each function. The templates are divided in modules, each template being one module. The program is designed to function properly in the case a module is missing or can't be added due to a lack of a feature in the backend, but the main template must be added and filled.
 
 <br/><br/>
 
@@ -107,9 +113,9 @@ Example:
 
 <br/><br/>
 
-### Adding the new backend as option during set up
+### 2. Adding the new backend as option during set up
 
-1. First, we have to add a LocalRepo class corresponding to the new server (It doesn't matter if the new backend doesn't use a git repository, it's just so the program recognize the new backend). On server/available_repositories create a new script called repo_{new_backend}.gd and paste the following code:
+1. First, we have to add a LocalRepo class corresponding to the new server (It doesn't matter if the new backend doesn't use a repository, it's just there so that the program can recognize the new backend). On server/available_repositories create a new script called repo_{new_backend}.gd and paste the following code:
 ```
 extends LocalRepo
 
@@ -132,6 +138,22 @@ class_name {new_backend}_Repo # Replace {new_backend} for the name of the local 
 
 <br/><br/>
 
+### 3. Using and testing the new backend
+
+To use or test the new backend, there are two options:
+
+1. On the menu bar on top of the program, go to "server" > "reinstall or change server" and the dialog to open or install a backend will be displayed. You can then open the newly added backend.
+
+2. Delete the global save file, once you open the program again, you will be greeted with the dialog to open a backend. You can then open the newly added backend. The path of the global save file depends on your operating system.
+
+| OS | Path |
+| :-------- | :------- |
+| Windows | %APPDATA%\Godot\app_userdata\Qinti\saves\ |
+| macOS | ~/Library/Application Support/Godot/app_userdata/Qinti/saves/ |
+| Linux | ~/.local/share/godot/app_userdata/Qinti/saves/ |
+
+A recommendation for testing the backend is to run the server externally. Qinti, before trying to run the server, will try to connect to it using the URLs provided on the template. 
+It is preferable this way because the call to shutdown/close the backend is not called when stopping execution of the program via the Godot IDE, which means the only way to close the backend will probably be to terminate it via the task manager
 
 ***
 
